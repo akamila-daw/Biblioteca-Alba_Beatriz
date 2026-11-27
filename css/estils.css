@@ -87,6 +87,9 @@ body.fosc{background:#1b1f22;color:#e8e8e8}
 
 /* peu */
 footer{background:#e9ecec;padding:24px;font-family:Arial,sans-serif;font-size:.8rem;color:#5c6468;margin-top:40px}
+footer p{margin:0}
+footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:16px;margin:12px 0 0;padding:0}
+footer li{display:inline}
 
 /* A1 · Enllaços del menú: més grans i fàcils de tocar (mínim 44 px) */
 .menu a{
