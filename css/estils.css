@@ -43,6 +43,8 @@ h2{font-size:1.35rem}
 .targeta img{width:100%;-webkit-box-reflect:below 2px linear-gradient(transparent 85%, rgba(0,0,0,.25))}
 .targeta h3{font-size:1rem;margin:10px 0 2px}
 .targeta p{margin:0;color:#5c6468;font-family:Arial,sans-serif;font-size:.85rem}
+/* B1 · La targeta és un enllaç: que es vegi com abans */
+a.targeta{display:block;color:inherit;text-decoration:none}
 .paginacio{margin:26px 0;font-family:Arial,sans-serif}
 .paginacio span{display:inline-block;padding:2px 7px;cursor:pointer;color:var(--verd)}
 .paginacio span.actual{font-weight:700}
