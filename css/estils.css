@@ -3,7 +3,6 @@
   --tinta:#1D2327; --paper:#FAFAF7; --verd:#0F4C5C; --ocre:#E3A72F; --gris:#9AA3A8; --linia:#DDE2E4;
 }
 *{box-sizing:border-box}
-*:focus{outline:none}
 html{font-size:15px}
 body{margin:0;font-family:"Merriweather",Georgia,serif;color:var(--tinta);background:var(--paper);line-height:1.5}
 a{color:var(--verd)}
@@ -114,4 +113,10 @@ footer{background:#e9ecec;padding:24px;font-family:Arial,sans-serif;font-size:.8
   .menu{
     display:block;
   }
+}
+
+/* A4 · Focus visible amb el teclat */
+:focus-visible{
+  outline:3px solid #1a5fb4;
+  outline-offset:2px;
 }
