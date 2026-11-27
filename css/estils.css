@@ -93,3 +93,25 @@ footer{background:#e9ecec;padding:24px;font-family:Arial,sans-serif;font-size:.8
   font-weight:700;
   border-bottom:3px solid var(--ocre);
 }
+
+/* A2 · Botó de menú accessible al mòbil */
+.hamburguesa{
+  background:none;
+  border:2px solid var(--paper);
+  border-radius:6px;
+  color:var(--paper);
+  font-size:1rem;
+  padding:8px 14px;
+  min-height:44px;
+  cursor:pointer;
+}
+
+/* A2 · A partir de 48em (768 px): menú sempre visible i sense botó */
+@media (min-width:48em){
+  .hamburguesa{
+    display:none;
+  }
+  .menu{
+    display:block;
+  }
+}

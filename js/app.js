@@ -69,8 +69,11 @@ function iniciarMenu() {
     return;
   }
   boto.addEventListener('click', function () {
-    // toggle afegeix la classe si no hi és i la treu si hi és
-    menu.classList.toggle('obert');
+    // toggle afegeix la classe si no hi és i la treu si hi és,
+    // i retorna true si després del canvi la classe hi és
+    const obert = menu.classList.toggle('obert');
+    // Avisem els lectors de pantalla de si el menú està obert o tancat
+    boto.setAttribute('aria-expanded', String(obert));
   });
 }
 
