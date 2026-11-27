@@ -120,3 +120,24 @@ footer{background:#e9ecec;padding:24px;font-family:Arial,sans-serif;font-size:.8
   outline:3px solid #1a5fb4;
   outline-offset:2px;
 }
+
+/* A3 · Molles de pa */
+.molles ol{
+  list-style:none;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:0;
+  margin:0 0 16px;
+  font-family:Arial,sans-serif;
+  font-size:.9rem;
+}
+/* Separador «›» entre elements (un li que va després d'un altre li) */
+.molles li + li::before{
+  content:"›";
+  margin-right:6px;
+  color:#6b7479;
+}
+.molles a{
+  color:var(--verd);
+}
