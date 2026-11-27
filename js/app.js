@@ -334,6 +334,28 @@ function iniciarReserva() {
 }
 
 /* =========================================================
+   Confirmació de la reserva (B5)
+   ========================================================= */
+
+/**
+ * A la pàgina de confirmació, mostra el llibre i el lloc de recollida
+ * que arriben a l'adreça (el formulari s'envia amb method="get").
+ */
+function iniciarConfirmacio() {
+  const detall = document.getElementById('detall-reserva');
+  if (!detall) {
+    return; // no som a la pàgina de confirmació
+  }
+  const llibre = buscarLlibre(llegirParametre('document'));
+  const lloc = llegirParametre('recollida');
+  if (llibre && lloc) {
+    detall.textContent =
+      '«' + llibre.titol + '» t\'esperarà a ' + lloc +
+      ' durant 5 dies hàbils a partir de la data triada.';
+  }
+}
+
+/* =========================================================
    El meu espai (perfil)
    ========================================================= */
 
@@ -370,5 +392,6 @@ document.addEventListener('DOMContentLoaded', function () {
   iniciarCataleg();
   iniciarFitxa();
   iniciarReserva();
+  iniciarConfirmacio();
   iniciarPerfil();
 });
