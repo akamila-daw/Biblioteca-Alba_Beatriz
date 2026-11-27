@@ -79,3 +79,17 @@ body.fosc{background:#1b1f22;color:#e8e8e8}
 
 /* peu */
 footer{background:#e9ecec;padding:24px;font-family:Arial,sans-serif;font-size:.8rem;color:#5c6468;margin-top:40px}
+
+/* A1 · Enllaços del menú: més grans i fàcils de tocar (mínim 44 px) */
+.menu a{
+  display:inline-block;
+  font-size:1rem;
+  padding:12px 14px;
+  min-height:44px;
+}
+
+/* A1 · Pàgina actual */
+.menu a[aria-current="page"]{
+  font-weight:700;
+  border-bottom:3px solid var(--ocre);
+}
