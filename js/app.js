@@ -278,14 +278,37 @@ function iniciarFitxa() {
 
   columnaDades.appendChild(crearElement('p', 'codi', 'Codi: ' + llibre.id));
 
-  const prestec = crearElement('a', 'enllac-discret', 'Sol·licitar préstec');
-  prestec.href = 'reserva.html';
+  const prestec = crearElement('a', 'enllac-discret', 'Reservar aquest llibre');
+  prestec.href = 'reserva.html?id=' + llibre.id;
   const paragrafPrestec = document.createElement('p');
   paragrafPrestec.appendChild(prestec);
   columnaDades.appendChild(paragrafPrestec);
 
   fitxa.appendChild(columnaPortada);
   fitxa.appendChild(columnaDades);
+}
+
+/* =========================================================
+   Reserva (B4)
+   ========================================================= */
+
+/**
+ * Mostra a la reserva el llibre triat a la fitxa (reserva.html?id=BD-0003)
+ * i en desa el codi al camp ocult del formulari: l'usuari no l'ha de recordar.
+ */
+function iniciarReserva() {
+  const titol = document.getElementById('llibre-reserva');
+  const campDocument = document.getElementById('document');
+  if (!titol || !campDocument) {
+    return; // no som a la pàgina de reserva
+  }
+  const llibre = buscarLlibre(llegirParametre('id'));
+  if (llibre) {
+    titol.textContent = llibre.titol + ' · ' + llibre.autor;
+    campDocument.value = llibre.id;
+  } else {
+    titol.textContent = "Cap llibre triat. Tria'n un al catàleg.";
+  }
 }
 
 /* =========================================================
@@ -324,5 +347,6 @@ document.addEventListener('DOMContentLoaded', function () {
   iniciarCercaInici();
   iniciarCataleg();
   iniciarFitxa();
+  iniciarReserva();
   iniciarPerfil();
 });
