@@ -359,25 +359,69 @@ function iniciarConfirmacio() {
    El meu espai (perfil)
    ========================================================= */
 
+/** Nom amb què desem les preferències al navegador (localStorage). */
+const CLAU_PREFERENCIES = 'preferencies-lectura';
+
 /**
- * Aplica les preferències de lectura marcades a la pàgina actual.
- * Cada preferència activa o desactiva una classe al <body> (vegeu estils.css).
+ * Preferències de lectura de l'usuari.
+ * @typedef {Object} Preferencies
+ * @property {boolean} lletraGran
+ * @property {boolean} contrast
+ * @property {boolean} fosc
  */
-function aplicarPreferencies() {
-  document.body.classList.toggle('lletra-gran', document.getElementById('pref-lletra').checked);
-  document.body.classList.toggle('contrast', document.getElementById('pref-contrast').checked);
-  document.body.classList.toggle('fosc', document.getElementById('pref-fosc').checked);
+
+/**
+ * Llegeix les preferències desades. Si no n'hi ha, retorna les de per defecte.
+ * localStorage només desa text: per això fem servir JSON.parse.
+ * @returns {Preferencies}
+ */
+function llegirPreferencies() {
+  const desades = localStorage.getItem(CLAU_PREFERENCIES);
+  if (desades === null) {
+    return { lletraGran: false, contrast: false, fosc: false };
+  }
+  return JSON.parse(desades);
 }
 
 /**
- * Connecta el botó de les preferències de lectura.
+ * Aplica unes preferències a la pàgina actual, posant o traient classes al <body>.
+ * @param {Preferencies} preferencies
+ */
+function aplicarPreferencies(preferencies) {
+  document.body.classList.toggle('lletra-gran', preferencies.lletraGran);
+  document.body.classList.toggle('contrast', preferencies.contrast);
+  document.body.classList.toggle('fosc', preferencies.fosc);
+}
+
+/**
+ * A la pàgina del perfil: marca les caselles segons el que hi ha desat
+ * i desa i aplica els canvis en el moment que l'usuari en marca una.
  */
 function iniciarPerfil() {
-  const boto = document.getElementById('aplicar-preferencies');
-  if (!boto) {
-    return;
+  const lletra = document.getElementById('pref-lletra');
+  const contrast = document.getElementById('pref-contrast');
+  const fosc = document.getElementById('pref-fosc');
+  if (!lletra || !contrast || !fosc) {
+    return; // no som a la pàgina del perfil
   }
-  boto.addEventListener('click', aplicarPreferencies);
+  const actuals = llegirPreferencies();
+  lletra.checked = actuals.lletraGran;
+  contrast.checked = actuals.contrast;
+  fosc.checked = actuals.fosc;
+
+  /** Desa l'estat de les tres caselles i l'aplica. */
+  function desar() {
+    const noves = {
+      lletraGran: lletra.checked,
+      contrast: contrast.checked,
+      fosc: fosc.checked,
+    };
+    localStorage.setItem(CLAU_PREFERENCIES, JSON.stringify(noves));
+    aplicarPreferencies(noves);
+  }
+  lletra.addEventListener('change', desar);
+  contrast.addEventListener('change', desar);
+  fosc.addEventListener('change', desar);
 }
 
 /* =========================================================
@@ -386,6 +430,7 @@ function iniciarPerfil() {
 
 // DOMContentLoaded: l'HTML ja s'ha llegit i ja podem buscar elements per id
 document.addEventListener('DOMContentLoaded', function () {
+  aplicarPreferencies(llegirPreferencies()); // a totes les pàgines
   iniciarMenu();
   iniciarNovetats();
   iniciarCercaInici();
