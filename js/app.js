@@ -202,7 +202,11 @@ function pintarCataleg() {
   const pagina = resultats.slice(inici, inici + LLIBRES_PER_PAGINA);
 
   if (pagina.length === 0) {
-    contenidor.textContent = '0';
+    const cercat = document.getElementById('cerca-opac').value;
+    contenidor.textContent = ''; // buidem el contenidor
+    contenidor.appendChild(crearElement('p', 'sense-resultats',
+      'No hem trobat cap llibre per a «' + cercat + '». ' +
+      "Proveu amb el nom de l'autor o amb una part del títol, o reviseu com s'escriu."));
   } else {
     mostrarTargetes(contenidor, pagina);
   }
