@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OPAC</title>
+<title>Catàleg · Biblioteca Digital del Turó</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700">
 <link rel="stylesheet" href="css/estils.css">
 <script src="js/dades.js"></script>
@@ -26,14 +26,14 @@
 </nav>
 
 <main>
-  <h1>Consulta OPAC</h1>
+  <h1>Catàleg</h1>
   <form id="form-opac" class="cerca-inici">
     <input id="cerca-opac" type="text" placeholder="Cerca per títol o autor">
     <button>Cercar</button>
   </form>
   <div class="filtres">
-    Tipus de registre:
-    <select><option>Tots</option><option>Monografies</option><option>Publicacions en sèrie</option><option>Material no llibre</option></select>
+    <label for="tipus-document">Tipus de document:</label>
+    <select id="tipus-document"><option>Tots</option><option>Llibres</option><option>Revistes i còmics</option><option>Pel·lícules i altres</option></select>
   </div>
   <div class="graella" id="resultats"></div>
   <div class="paginacio" id="paginacio"></div>

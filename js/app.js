@@ -135,7 +135,7 @@ function iniciarNovetats() {
  * Cercador de la pàgina d'inici: envia el text cercat al catàleg.
  */
 function iniciarCercaInici() {
-  const formulari = document.getElementById('cerca');
+  const formulari = document.getElementById('form-cerca-inici');
   if (!formulari) {
     return;
   }
