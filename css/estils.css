@@ -19,7 +19,40 @@ a{color:var(--verd)}
 .menu a{color:var(--paper);text-decoration:none;font-size:12px;padding:2px 6px;font-family:Arial,sans-serif}
 .menu a:hover{text-decoration:underline}
 .ajuda-cap{color:var(--paper);font-family:Arial,sans-serif;font-size:12px}
-.noticies{background:var(--ocre);color:var(--tinta);font-family:Arial,sans-serif;font-size:13px;padding:4px 0}
+
+/* Barra de notícies (substituta accessible de <marquee>) */
+.noticies{
+  background:var(--ocre);
+  color:var(--tinta);
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  padding:4px 0;
+  overflow:hidden;
+  white-space:nowrap;
+}
+.noticies p{
+  display:inline-block;
+  padding-left:100%;
+  margin:0;
+  animation:desplacament 22s linear infinite;
+}
+.noticies:hover p{
+  animation-play-state:paused;
+}
+@keyframes desplacament{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+@media (prefers-reduced-motion:reduce){
+  .noticies{
+    white-space:normal;
+    padding:4px 24px;
+  }
+  .noticies p{
+    padding-left:0;
+    animation:none;
+  }
+}
 
 /* contingut */
 main{max-width:1100px;margin:0 auto;padding:24px}
@@ -107,117 +140,3 @@ footer li{display:inline}
 
 /* A2 · Botó de menú accessible al mòbil */
 .hamburguesa{
-  background:none;
-  border:2px solid var(--paper);
-  border-radius:6px;
-  color:var(--paper);
-  font-size:1rem;
-  padding:8px 14px;
-  min-height:44px;
-  cursor:pointer;
-}
-
-/* A2 · A partir de 48em (768 px): menú sempre visible i sense botó */
-@media (min-width:48em){
-  .hamburguesa{
-    display:none;
-  }
-  .menu{
-    display:block;
-  }
-}
-
-/* A4 · Focus visible amb el teclat */
-:focus-visible{
-  outline:3px solid #1a5fb4;
-  outline-offset:2px;
-}
-
-/* A3 · Molles de pa */
-.molles ol{
-  list-style:none;
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px;
-  padding:0;
-  margin:0 0 16px;
-  font-family:Arial,sans-serif;
-  font-size:.9rem;
-}
-/* Separador «›» entre elements (un li que va després d'un altre li) */
-.molles li + li::before{
-  content:"›";
-  margin-right:6px;
-  color:#6b7479;
-}
-.molles a{
-  color:var(--verd);
-}
-
-/* A5 · Formulari de reserva en una sola pàgina */
-.form-reserva{
-  background:#fff;
-  border:1px solid var(--linia);
-  border-radius:6px;
-  padding:22px;
-  max-width:560px;
-  font-family:Arial,sans-serif;
-}
-.form-reserva label{
-  display:block;
-  font-weight:700;
-  margin:16px 0 4px;
-}
-.form-reserva .ajuda{
-  margin:0 0 4px;
-  font-size:.85rem;
-  color:#4a5358;
-}
-.form-reserva input[type="text"],
-.form-reserva input[type="password"],
-.form-reserva input[type="date"],
-.form-reserva select{
-  width:100%;
-  padding:10px;
-  border:1px solid #8a959b;
-  border-radius:4px;
-  font-size:1rem;
-}
-/* :user-invalid marca el camp en vermell només després que l'usuari hi hagi escrit */
-.form-reserva input:user-invalid{
-  border-color:#c62828;
-  background:#fff5f5;
-}
-.form-reserva fieldset{
-  border:0;
-  padding:0;
-  margin:16px 0 0;
-}
-.form-reserva legend{
-  font-weight:700;
-  margin-bottom:4px;
-}
-.form-reserva .opcio{
-  display:inline-block;
-  margin-right:16px;
-  font-weight:400;
-}
-.btn-principal{
-  display:inline-block;
-  margin-top:20px;
-  background:var(--verd);
-  color:#fff;
-  border:0;
-  padding:14px 28px;
-  border-radius:6px;
-  font-size:1.05rem;
-  font-weight:700;
-  cursor:pointer;
-}
-.llibre-triat{
-  font-family:Arial,sans-serif;
-  background:#eef6f7;
-  border-radius:6px;
-  padding:12px 16px;
-  max-width:560px;
-}
