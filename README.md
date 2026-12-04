@@ -1,6 +1,6 @@
-# Biblioteca Digital del Turó (projecte base)
+# Biblioteca Digital del Turó
 
-Web de la biblioteca digital d'un municipi fictici. És el projecte sobre el qual treballareu tota la Pt1.2: l'analitzareu, la millorareu i la provareu amb usuaris.
+Troba un llibre, reserva'l i recull-lo al punt que millor et vingui. Aquesta és la web de la biblioteca del Turó, un municipi fictici, i el projecte de la Pt1.2: l'hem analitzada, millorada i provada amb diferents perifèrics.
 
 ## Com obrir-la a l'aula (Ubuntu MATE)
 
